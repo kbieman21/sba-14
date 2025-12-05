@@ -15,7 +15,8 @@ const userRouter = express.Router();
 /**
  * GET /api/user/
  */
-userRouter.get("/", authMiddleware, adminOnly, getAllUsers);
+ userRouter.get("/", authMiddleware, adminOnly, getAllUsers); //private real deal
+//userRouter.get("/", getAllUsers); //this is just for test
 
 /**
  * GET /api/user/:id
@@ -53,6 +54,7 @@ userRouter.get(
     const token = signToken(req.user);
     // Redirect the user to the frontend with the token, or send it in the response
     res.redirect(`http://localhost:5173?token=${token}`);
+    
   }
 );
 

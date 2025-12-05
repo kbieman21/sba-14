@@ -31,7 +31,7 @@ passport.use(
           password: Math.random().toString(36).slice(-8)
         });
 
-        console.log(newUser);
+        console.log("NEW USER",newUser);
         
  
         await newUser.save();

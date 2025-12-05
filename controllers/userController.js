@@ -7,6 +7,7 @@ const expiration = '2h'; // Token will be valid for 2 hours
 async function getAllUsers(req, res) {
   console.log(req.user);
 
+  //THIS MAY NOT BE NECESSARY BECAUSE adminOnly already blocks non-logged-in users
   if (!req.user) {
     return res.status(401).json({ message: 'You must be logged in to see this!' });
   }
